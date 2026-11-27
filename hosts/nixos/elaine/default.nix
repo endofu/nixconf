@@ -27,12 +27,12 @@
 
     desktop = {
       enable = true;
-      windowManager = "kde";
+      windowManager = "gnome";
     };
     fonts.enable = true;
     teamviewer.enable = false;
     llm.enable = true;
-    vnc.enable = true;
+    vnc.enable = false;
     tailscale.enable = true;
     opencode.enable = true;
     pi-coding-agent.enable = true;
