@@ -18,8 +18,17 @@ in
   };
 
   config = mkIf cfg.enable {
-    environment.systemPackages = [
-      herdrPkg
-    ];
+    environment.systemPackages =
+      [
+        herdrPkg
+      ]
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux (
+        with pkgs;
+        [
+          wl-clipboard
+          xclip
+          libnotify
+        ]
+      );
   };
 }

@@ -13,6 +13,7 @@
   ];
 
   nixpkgs.config.allowUnfree = true;
+  programs.nix-ld.enable = true;
 
   system.stateVersion = "25.05";
 
@@ -36,6 +37,7 @@
     tailscale.enable = true;
     opencode.enable = true;
     pi-coding-agent.enable = true;
+    herdr.enable = true;
     ghostty.enable = true;
     # resilio.enable = true;
     audacity.enable = true;
