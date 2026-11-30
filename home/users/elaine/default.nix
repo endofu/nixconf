@@ -43,6 +43,7 @@
     neovim = {
       enable = true;
       defaultEditor = true;
+      lazyVimDir = "${config.home.homeDirectory}/Code/nixconf-claude/home/dotfiles/LazyVim";
     };
 
     zed = {

@@ -19,6 +19,12 @@ in
       default = true;
       description = "Whether to set neovim as the default editor";
     };
+
+    lazyVimDir = mkOption {
+      type = types.str;
+      default = "${config.home.homeDirectory}/Code/nixconf/home/dotfiles/LazyVim";
+      description = "Out-of-store path to the LazyVim configuration directory";
+    };
   };
 
   config = mkIf cfg.enable {
@@ -46,6 +52,7 @@ in
         go
         ripgrep
         fd
+        tree-sitter
 
         # LSPs and linters configured in LazyVim
         typos-lsp
@@ -64,13 +71,18 @@ in
 
     # Link LazyVim out-of-store so Lazy can write to lazy-lock.json
     home.activation.linkLazyVim = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      if [ ! -L ${config.home.homeDirectory}/.config/nvim ] && [ -d ${config.home.homeDirectory}/.config/nvim ]; then
-        if [ -f ${config.home.homeDirectory}/.config/nvim/lazy-lock.json ]; then
-          $DRY_RUN_CMD cp -f ${config.home.homeDirectory}/.config/nvim/lazy-lock.json ${config.home.homeDirectory}/Code/nixconf/home/dotfiles/LazyVim/lazy-lock.json
+      LAZYVIM_DIR="${cfg.lazyVimDir}"
+      if [ ! -d "$LAZYVIM_DIR" ]; then
+        echo "Warning: LazyVim config directory not found at $LAZYVIM_DIR, skipping link" >&2
+      else
+        if [ ! -L "${config.home.homeDirectory}/.config/nvim" ] && [ -d "${config.home.homeDirectory}/.config/nvim" ]; then
+          if [ -f "${config.home.homeDirectory}/.config/nvim/lazy-lock.json" ] && [ ! -f "$LAZYVIM_DIR/lazy-lock.json" ]; then
+            $DRY_RUN_CMD cp -f "${config.home.homeDirectory}/.config/nvim/lazy-lock.json" "$LAZYVIM_DIR/lazy-lock.json"
+          fi
+          $DRY_RUN_CMD rm -rf "${config.home.homeDirectory}/.config/nvim"
         fi
-        $DRY_RUN_CMD rm -rf ${config.home.homeDirectory}/.config/nvim
+        $DRY_RUN_CMD ln -sfn "$LAZYVIM_DIR" "${config.home.homeDirectory}/.config/nvim"
       fi
-      $DRY_RUN_CMD ln -sfn ${config.home.homeDirectory}/Code/nixconf/home/dotfiles/LazyVim ${config.home.homeDirectory}/.config/nvim
     '';
   };
 }
