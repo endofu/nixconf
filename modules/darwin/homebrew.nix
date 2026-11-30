@@ -44,6 +44,7 @@ in
         "vlc"
         "antigravity"
         "sublime-text"
+        "blender"
         # "raspberry-pi-imager"
         "syntax-highlight"
         "elgato-studio"
