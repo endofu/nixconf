@@ -62,6 +62,7 @@
   modules.desktop = {
     obsidian = {
       enable = true;
+      headless.enable = true;
     };
   };
 
