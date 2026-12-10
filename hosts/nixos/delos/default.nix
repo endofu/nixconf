@@ -1,7 +1,6 @@
 {
   pkgs,
   inputs,
-  lib,
   ...
 }:
 
@@ -77,6 +76,13 @@
       enable = true;
       enableWireless = true;
       enableVPN = false;
+      wakeOnLan = {
+        enable = true;
+        interfaces = [
+          "enp0s31f6"
+          "enp5s0"
+        ];
+      };
       firewall = {
         enable = true;
         allowedTCPPorts = [
@@ -84,6 +90,7 @@
           80
           8080
           8082
+          8101
           443
           8888
         ];
