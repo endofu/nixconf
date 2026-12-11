@@ -130,6 +130,26 @@
         "type": "github"
       }
     },
+    "promptvault": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796919970,
+        "narHash": "sha256-DwPtJW9onq6GMJ0ybj69Gyl2y51Lpj1Z7yN6NUb9kWw=",
+        "ref": "refs/heads/main",
+        "rev": "da82bf2ebd97cd68ec8442d1b3b86ca841b7b4b9",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://codeberg.org/sdmnt/PromptVault"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/sdmnt/PromptVault"
+      }
+    },
     "root": {
       "inputs": {
         "darwin": "darwin",
@@ -139,6 +159,7 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-2405": "nixpkgs-2405",
         "nixpkgs-2411": "nixpkgs-2411",
+        "promptvault": "promptvault",
         "sops-nix": "sops-nix"
       }
     },

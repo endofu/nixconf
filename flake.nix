@@ -30,6 +30,11 @@
       url = "github:soopyc/nixos-hardware/apple-t2-updates";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    promptvault = {
+      url = "git+https://codeberg.org/sdmnt/PromptVault";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

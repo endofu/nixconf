@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -8,6 +9,7 @@
   imports = [
     ../../profiles/developer.nix
     ../../profiles/desktop.nix
+    inputs.promptvault.homeManagerModules.default
   ];
 
   programs.home-manager.enable = true;
@@ -64,6 +66,23 @@
       enable = true;
       headless.enable = true;
     };
+  };
+
+  programs.promptvault = {
+    enable = true;
+    role = "hub";
+    vaultDir = "/home/delos/Documents/sdmnt.sync";
+    vaultName = "sdmnt.sync";
+    codeDir = "/home/delos/Code";
+    hostLabel = "delos";
+    ntfy.urlFile = "/home/delos/.config/promptvault/ntfy_url";
+    remoteControl = {
+      enable = true;
+      agyBinary = "/run/current-system/sw/bin/agy";
+      refreshAfterTurn = true;
+    };
+    obsidianHeadless.enable = false;
+    linear.enable = false;
   };
 
   # Common packages for all platforms
