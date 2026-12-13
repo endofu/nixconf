@@ -56,6 +56,17 @@
         port = 8888;
       };
     };
+    workloadVm = {
+      enable = true;
+      vmName = "sdmnt-workload";
+      vcpus = 6;
+      memoryMiB = 12288;
+      diskSizeGiB = 120;
+      adminUser = "sdmnt";
+      sshAuthorizedKeys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPgQDmcuJ0Mm8LbwZjWV8NCCUrUSePzd7dzx13w0RyE3 sdmnt-stack"
+      ];
+    };
     audacity.enable = false;
 
     server = {
@@ -115,6 +126,8 @@
       "wheel"
       "networkmanager"
       "podman" # TODO: move this to module
+      "libvirtd"
+      "kvm"
     ];
   };
 

@@ -14,5 +14,6 @@
     ./perforce.nix
     ./resilio.nix
     ./rustdesk.nix
+    ./workload-vm.nix
   ];
 }
