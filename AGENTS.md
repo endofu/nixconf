@@ -1,45 +1,31 @@
 # AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) and Gemini CLI when working with code in this repository.
-
-## Task Tracking
-
-Use `TODO.md` for tracking tasks and improvements in this project. When identifying new issues or tasks, add them to the appropriate section in `TODO.md`.
-
-## Overview
-
-This is a modular Nix configuration repository managing both NixOS and macOS (nix-darwin) systems with shared home-manager setups. The configuration uses Nix flakes and follows a modular architecture that separates concerns across hosts, modules, and profiles.
+Lean context and build guide for working in `nixconf` (NixOS + nix-darwin + Home Manager flake).
 
 ## Build and Deploy Commands
 
-### NixOS Systems
+### NixOS Systems (`delos`, `elaine`, `sparta`)
 ```bash
 # Build and activate configuration (requires sudo)
-sudo nixos-rebuild switch --flake .#<hostname>
+nh os switch ~/Code/nixconf#<hostname>
 
-# Available hosts: elaine, sparta, delos
-sudo nixos-rebuild switch --flake .#sparta
+# Build without activating
+nixos-rebuild build --flake .#<hostname>
 ```
 
-### Darwin (macOS) Systems
+### Darwin (macOS) Systems (`samos`, `arcadia`)
 ```bash
-# Using nh (preferred)
+# Build and activate configuration
 nh darwin switch ~/Code/nixconf#darwinConfigurations.<hostname>
 
-# Available hosts: arcadia, samos
-nh darwin switch ~/Code/nixconf#darwinConfigurations.samos
-
-# Legacy way (not recommended for Determinate Nix setups)
-# darwin-rebuild switch --flake .#<hostname>
+# Build without activating
+nh darwin build ~/Code/nixconf#darwinConfigurations.<hostname>
 ```
 
-### Testing Changes
+### Verification Guardrail
 ```bash
-# Build without activating (NixOS)
-nixos-rebuild build --flake .#<hostname>
-
-# Build without activating (Darwin)
-nh darwin build ~/Code/nixconf#darwinConfigurations.<hostname>
+# Check flake evaluation (catches missing attrs / untracked .nix files) & SOPS integrity
+./scripts/check.sh
 ```
 
 ## Repository Architecture
@@ -90,11 +76,12 @@ programs.zsh.shellInit = ''
 - `darwin`: nix-darwin framework for macOS
 - `home-manager`: User environment management (follows `nixpkgs`)
 - `sops-nix`: Secrets management (follows `nixpkgs`)
+- `promptvault`: Public `PromptVault` flake (`https://codeberg.org/sdmnt/PromptVault`) consumed on `delos`
 
-## Important Files
+## Important Files & Specs
 
-- `flake.nix`: Entry point defining all system configurations
-- `flake.lock`: Pinned input versions
+- `flake.nix` / `flake.lock`: Entry point defining all system configurations and pinned inputs
 - `modules/common/nix-settings.nix`: Shared Nix daemon settings and experimental features
-- `hosts/`: Per-machine configuration
-- `TODO.md`: Task tracking and improvement backlog
+- `modules/nixos/workload-vm.nix`: Hardware-isolated Ubuntu 24.04 KVM `Workload node` (`sdmnt-workload`) host module enabled on `delos`
+- `home/modules/desktop/obsidian.nix`: Includes `obsidian-headless` continuous sync service (`obsidian-sync.service`)
+- `docs/superpowers/specs/2026-12-10-delos-antigravity-migration.md`: `delos` Antigravity migration, `PromptVault` Stages 1–2 shipped state, and Stage 3 (Linear) plan
