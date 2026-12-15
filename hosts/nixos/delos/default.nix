@@ -42,6 +42,7 @@
       service.enable = true;
     };
     tailscale.enable = true;
+    netbird.enable = true;
     opencode.enable = true;
     pi-coding-agent.enable = true;
     herdr.enable = true;
@@ -270,6 +271,15 @@
     owner = "delos";
   };
   sops.secrets.github_token = {
+    owner = "delos";
+  };
+  sops.secrets.linear_api_key_personal = {
+    owner = "delos";
+  };
+  sops.secrets.linear_api_key_integriq = {
+    owner = "delos";
+  };
+  sops.secrets.promptvault_ntfy_url = {
     owner = "delos";
   };
   programs.bash.shellInit = ''

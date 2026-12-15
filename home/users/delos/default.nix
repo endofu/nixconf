@@ -75,14 +75,21 @@
     vaultName = "sdmnt.sync";
     codeDir = "/home/delos/Code";
     hostLabel = "delos";
-    ntfy.urlFile = "/home/delos/.config/promptvault/ntfy_url";
+    ntfy.urlFile = "/run/secrets/promptvault_ntfy_url";
     remoteControl = {
       enable = true;
       agyBinary = "/run/current-system/sw/bin/agy";
       refreshAfterTurn = true;
     };
     obsidianHeadless.enable = false;
-    linear.enable = false;
+    linear = {
+      enable = true;
+      interval = "3m";
+      accounts = {
+        personal.apiKeyFile = "/run/secrets/linear_api_key_personal";
+        integriq.apiKeyFile = "/run/secrets/linear_api_key_integriq";
+      };
+    };
   };
 
   # Common packages for all platforms
