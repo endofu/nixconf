@@ -12,6 +12,7 @@
   ];
 
   nixpkgs.config.allowUnfree = true;
+  programs.nix-ld.enable = true;
 
   system.stateVersion = "25.11";
 
