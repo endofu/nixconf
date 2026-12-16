@@ -38,6 +38,7 @@
     opencode.enable = true;
     pi-coding-agent.enable = true;
     herdr.enable = true;
+    linear.enable = true;
     ghostty.enable = true;
     # resilio.enable = true;
     audacity.enable = true;

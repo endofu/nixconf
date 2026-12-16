@@ -50,6 +50,7 @@
     tailscale.enable = true;
     opencode.enable = true;
     pi-coding-agent.enable = true;
+    linear.enable = true;
     ghostty.enable = true;
 
     server = {

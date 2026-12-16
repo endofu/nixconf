@@ -35,6 +35,11 @@
       url = "git+https://codeberg.org/sdmnt/PromptVault";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    linear-cli = {
+      url = "github:schpet/linear-cli/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

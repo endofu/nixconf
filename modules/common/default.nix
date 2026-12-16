@@ -21,6 +21,7 @@
     ./mosquitto.nix
     ./resilio.nix
     ./herdr.nix
+    ./linear.nix
     ./infra.nix
   ];
 }
